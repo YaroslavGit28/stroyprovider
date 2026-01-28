@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# виртуальные окружения
+venv/
+.venv/
+env/
+.env/
+
+# тестовые артефакты
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# IDE/редактор
+.vscode/
+.idea/
+*.iml
+
+# системные файлы
+Thumbs.db
+Desktop.ini
+
+# прочее
+*.log
+
+

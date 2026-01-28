@@ -1,0 +1,4045 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REMI.Mebel.SPB - Мебель на заказ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #e63946;
+            --dark-red: #c1121f;
+            --white: #ffffff;
+            --black: #000000;
+            --light-gray: #f8f9fa;
+            --dark-gray: #333333;
+            --medium-gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--black);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-top {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+        
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .phone-number {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        .phone-number:hover {
+            color: var(--primary-red);
+        }
+        
+        .logo-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            color: var(--primary-red);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            color: var(--primary-red);
+            font-size: 2.5rem;
+        }
+        
+        .user-profile {
+            position: relative;
+        }
+        
+        .profile-btn {
+            background-color: var(--primary-red);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .profile-btn:hover {
+            background-color: var(--dark-red);
+            transform: scale(1.05);
+        }
+        
+        /* Navigation */
+        nav {
+            background-color: var(--black);
+            padding: 0;
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .dropdown-menu {
+            position: relative;
+        }
+        
+        .menu-btn {
+            background-color: var(--primary-red);
+            color: var(--white);
+            border: none;
+            padding: 15px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 0;
+        }
+        
+        .menu-btn:hover {
+            background-color: var(--dark-red);
+        }
+        
+        .menu-btn i {
+            transition: transform 0.3s;
+        }
+        
+        .dropdown-menu:hover .menu-btn i {
+            transform: rotate(90deg);
+        }
+        
+        .dropdown-content {
+            position: absolute;
+            background-color: var(--white);
+            min-width: 220px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            border-top: 3px solid var(--primary-red);
+        }
+        
+        .dropdown-menu:hover .dropdown-content {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-content a {
+            color: var(--black);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            font-weight: 500;
+            border-bottom: 1px solid var(--light-gray);
+            transition: all 0.2s;
+        }
+        
+        .dropdown-content a:hover {
+            background-color: var(--light-gray);
+            color: var(--primary-red);
+            padding-left: 20px;
+        }
+        
+        .city-selector {
+            display: flex;
+            align-items: center;
+            color: var(--white);
+        }
+        
+        .city-selector select {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            border: 1px solid var(--medium-gray);
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        /* Nav action buttons */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: auto;
+        }
+
+        .nav-action-btn {
+            background-color: transparent;
+            border: 1px solid var(--primary-red);
+            color: var(--white);
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.3s, color 0.3s, transform 0.2s;
+        }
+
+        .nav-action-btn i {
+            font-size: 0.9rem;
+        }
+
+        .nav-action-btn:hover {
+            background-color: var(--primary-red);
+            color: var(--white);
+            transform: translateY(-1px);
+        }
+
+        .nav-action-btn.nav-cart-btn {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+
+        .nav-action-btn.nav-cart-btn:hover {
+            background-color: var(--dark-red);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-red);
+            color: var(--white);
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark-gray);
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: var(--primary-red);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        
+        .product-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .product-content {
+            padding: 25px;
+        }
+        
+        .product-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+        
+        .product-code {
+            color: var(--medium-gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-small {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-red);
+            color: var(--primary-red);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+        
+        /* Calculator */
+        .calculator-container {
+            background-color: var(--light-gray);
+            border-radius: 10px;
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .calculator-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .calculator-tab {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--medium-gray);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .calculator-tab.active {
+            color: var(--primary-red);
+        }
+        
+        .calculator-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-red);
+        }
+        
+        .calculator-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+        
+        .form-group input, .form-group select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+        
+        /* Защищенные поля для цен */
+        .form-group input.price-field {
+            background-color: #f8f9fa;
+            border: 1px solid #ccc;
+            color: var(--primary-red);
+            font-weight: bold;
+            cursor: not-allowed;
+            user-select: none;
+        }
+        
+        .form-group input.price-field::placeholder {
+            color: #999;
+        }
+        
+        .form-group .price-locked {
+            position: relative;
+        }
+        
+        .form-group .price-locked::after {
+            content: '🔒';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .calculator-results {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .result-row:last-child {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary-red);
+        }
+        
+        /* Мебельный конфигуратор */
+        .furniture-section {
+            padding: 80px 0;
+            background-color: #f9f9f9;
+        }
+        
+        .furniture-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .furniture-tab {
+            padding: 15px 40px;
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--medium-gray);
+            cursor: pointer;
+            position: relative;
+            transition: color 0.3s;
+        }
+        
+        .furniture-tab.active {
+            color: var(--primary-red);
+        }
+        
+        .furniture-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-red);
+        }
+        
+        .furniture-config {
+            display: none;
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .furniture-config.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .config-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .config-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .config-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-gray);
+        }
+        
+        .config-select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            background-color: white;
+            cursor: pointer;
+            transition: border 0.3s;
+        }
+        
+        .config-select:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+        
+        .color-select option {
+            padding: 10px !important;
+            margin: 5px 0 !important;
+        }
+        
+        /* Стили для кастомных размеров */
+        .custom-size-container {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 2px dashed #ddd;
+        }
+        
+        .custom-size-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+        
+        .custom-size-toggle input {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .custom-size-fields {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .size-input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .size-input-group label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .size-input-group input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .size-input-group input:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+        
+        .furniture-result {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .furniture-result h3 {
+            margin-bottom: 20px;
+            color: var(--dark-gray);
+        }
+        
+        .furniture-details {
+            margin: 20px 0;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .detail-row.total {
+            border-bottom: none;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary-red);
+            margin-top: 15px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+        }
+        
+        /* Палитра цветов */
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .color-option {
+            width: 100%;
+            height: 40px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .color-option:hover {
+            transform: scale(1.05);
+            border-color: #333;
+        }
+        
+        .color-option.selected {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 0 2px var(--primary-red);
+        }
+        
+        .color-option .color-name {
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            right: 0;
+            font-size: 0.7rem;
+            text-align: center;
+            color: #666;
+        }
+        
+        .color-select-container {
+            position: relative;
+        }
+        
+        .custom-color-input {
+            margin-top: 15px;
+        }
+        
+        /* Cart & Profile Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .modal-content {
+            background-color: var(--white);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            padding: 20px 30px;
+            background-color: var(--black);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.5rem;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary-red);
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .cart-items {
+            margin-bottom: 30px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .cart-item-details h4 {
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .quantity-btn {
+            background-color: var(--light-gray);
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .quantity-btn:hover {
+            background-color: #e0e0e0;
+        }
+        
+        .remove-item {
+            background: none;
+            border: none;
+            color: var(--primary-red);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+        
+        .remove-item:hover {
+            color: var(--dark-red);
+        }
+        
+        .cart-summary {
+            background-color: var(--light-gray);
+            padding: 25px;
+            border-radius: 8px;
+        }
+        
+        .payment-methods {
+            margin: 20px 0;
+        }
+        
+        .payment-method {
+            margin-bottom: 15px;
+        }
+        
+        .payment-method input {
+            margin-right: 10px;
+        }
+        
+        .delivery-methods {
+            margin: 20px 0;
+        }
+        
+        .delivery-method {
+            margin-bottom: 15px;
+        }
+        
+        .delivery-method input {
+            margin-right: 10px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: var(--primary-red);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary-red);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--primary-red);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h2 {
+                font-size: 2.8rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .color-palette {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .custom-size-fields {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .city-selector {
+                margin-top: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .calculator-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .furniture-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .furniture-tab {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .color-palette {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .custom-size-fields {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .modal-content {
+                width: 95%;
+            }
+            
+            .logo-area {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .calculator-container {
+                padding: 20px;
+                margin: 40px 0;
+            }
+
+            .config-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .color-palette {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+        
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: var(--primary-red);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 3000;
+            font-weight: 500;
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            background-color: #dc3545;
+        }
+
+        .notification.info {
+            background-color: #17a2b8;
+        }
+
+        /* Profile modal */
+        .profile-modal-content {
+            max-width: 700px;
+        }
+
+        .profile-header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .profile-nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .profile-nav button {
+            flex: 1;
+            min-width: 120px;
+            border: 1px solid var(--light-gray);
+            padding: 10px 12px;
+            border-radius: 20px;
+            background-color: #f3f4f6;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .profile-nav button.active {
+            background-color: var(--primary-red);
+            color: #fff;
+            border-color: var(--primary-red);
+        }
+
+        .profile-section {
+            display: none;
+        }
+
+        .profile-section.active {
+            display: block;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .profile-block {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 18px 20px;
+        }
+
+        .profile-block h4 {
+            margin-bottom: 12px;
+        }
+
+        .profile-form .form-group {
+            margin-bottom: 12px;
+        }
+
+        .profile-form label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: var(--medium-gray);
+        }
+
+        .profile-form input,
+        .profile-form textarea {
+            width: 100%;
+            padding: 9px 11px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            font-size: 0.9rem;
+        }
+
+        .profile-form textarea {
+            resize: vertical;
+            min-height: 60px;
+        }
+
+        .form-hint {
+            font-size: 0.78rem;
+            color: var(--medium-gray);
+            margin-top: 2px;
+        }
+
+        .form-error {
+            font-size: 0.78rem;
+            color: #dc3545;
+            margin-top: 2px;
+        }
+
+        .auth-toggle {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .auth-toggle button {
+            flex: 1;
+            border-radius: 20px;
+            border: 1px solid var(--light-gray);
+            background-color: #f3f4f6;
+            padding: 8px 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .auth-toggle button.active {
+            background-color: var(--primary-red);
+            color: #fff;
+            border-color: var(--primary-red);
+        }
+
+        .balance-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 5px 0 10px;
+        }
+
+        .badge-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            background-color: #f1f3f5;
+            color: #555;
+        }
+
+        .btn-light-outline {
+            background-color: transparent;
+            border: 1px solid #ddd;
+            color: #333;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+
+        .btn-light-outline:hover {
+            background-color: var(--primary-red);
+            color: #fff;
+            border-color: var(--primary-red);
+        }
+
+        .cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .card-item {
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        .offers-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .offer-item {
+            padding: 12px 14px;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+            border-left: 3px solid var(--primary-red);
+            font-size: 0.9rem;
+        }
+
+        .offer-item-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .offer-meta {
+            font-size: 0.78rem;
+            color: var(--medium-gray);
+        }
+
+        .offer-available {
+            color: #28a745;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-actions {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+        }
+        
+        /* Поиск материалов */
+        .search-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .search-box {
+            display: inline-block;
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--primary-red);
+            border-radius: 50px;
+            font-size: 1rem;
+            outline: none;
+        }
+        
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-box button:hover {
+            background-color: var(--dark-red);
+        }
+        
+        .search-results {
+            margin-top: 20px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="city-selector">
+                    <span>Ваш город:</span>
+                    <select id="citySelect">
+                        <option>Москва</option>
+                        <option selected>Санкт-Петербург</option>
+                        <option>Екатеринбург</option>
+                        <option>Красноярск</option>
+                        <option>Череповец</option>
+                        <option>Выборг</option>
+                        <option>Казань</option>
+                        <option>Пушкин</option>
+                        <option>Кронштадт</option>
+                        <option>Сертолово</option>
+                        <option>Приозерск</option>
+                    </select>
+                </div>
+                <a href="tel:+74999990186" class="phone-number">
+                    <i class="fas fa-phone-alt"></i> +7(499) 999-01-86
+                </a>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="logo-area">
+                <a href="#" class="logo">
+                    <i class="fas fa-couch logo-icon"></i>
+                    <h1>REMI.Mebel.SPB</h1>
+                </a>
+                <div class="user-profile">
+                    <button class="profile-btn" id="profileBtn">
+                        <i class="fas fa-user"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <nav>
+            <div class="container nav-container">
+                <div class="dropdown-menu">
+                    <button class="menu-btn">
+                        <i class="fas fa-bars"></i> Меню
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#home">Главная</a>
+                        <a href="#products">Каталог</a>
+                        <a href="#calculator">Прайсы</a>
+                        <a href="#furniture">Мебель</a>
+                        <a href="#payment">Оплата и получение</a>
+                        <a href="#warehouses">Склады</a>
+                    </div>
+                </div>
+
+                <button class="btn btn-small" id="productsBtn">Товары</button>
+                <button class="btn btn-small" id="furnitureBtn" style="margin-left: 10px;">Мебель</button>
+
+                <div class="nav-actions">
+                    <button class="nav-action-btn" id="promotionsBtn">
+                        <i class="fas fa-percent"></i>
+                        Акции
+                    </button>
+                    <button class="nav-action-btn" id="deliveryBtn">
+                        <i class="fas fa-truck"></i>
+                        Доставка
+                    </button>
+                    <button class="nav-action-btn" id="paymentBtn">
+                        <i class="fas fa-credit-card"></i>
+                        Оплата
+                    </button>
+                    <button class="nav-action-btn nav-cart-btn" id="cartBtn">
+                        <i class="fas fa-shopping-cart"></i>
+                        Корзина
+                    </button>
+                    <button class="nav-action-btn" id="favoritesBtn">
+                        <i class="fas fa-heart"></i>
+                        Избранные
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>Создайте свою идеальную мебель</h2>
+            <p>Высококачественные материалы, индивидуальный подход и профессиональное исполнение. Более 15 лет на рынке мебельных материалов.</p>
+            <a href="#products" class="btn">Смотреть каталог</a>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши товары</h2>
+            </div>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/ЛДСП 16мм Дуб Паллада.jpg" alt="ЛДСП 16мм Дуб Паллада">
+                    </div>
+                    <div class="product-content">
+                        <h3>ЛДСП 16мм Дуб Паллада</h3>
+                        <div class="product-code">Код товара: 10957</div>
+                        <div class="product-price">2 095 ₽/лист</div>
+                        <p>Толщина: 16мм<br>
+                           Размер листа: 2750x1830мм<br>
+                           Площадь листа: 5,03 м²<br>
+                           В пачке: 36 шт.<br>
+                           Цена за м²: 416,00 ₽
+                        </p>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart" data-id="10957" data-name="ЛДСП 16мм Дуб Паллада" data-price="2095">В корзину</button>
+                            <button class="btn btn-small btn-outline calculate-product" data-id="10957" data-price-m2="416">Калькулятор</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="images/ЛДСП 16мм Бодега Белая 3180.jpg" alt="ЛДСП 16мм Бодега Белая 3180">
+                    </div>
+                    <div class="product-content">
+                        <h3>ЛДСП 16мм Бодега Белая 3180</h3>
+                        <div class="product-code">Код товара: 10911</div>
+                        <div class="product-price">2 333 ₽/лист</div>
+                        <p>Толщина: 16мм<br>
+                           Размер листа: 2750x1830мм<br>
+                           Площадь листа: 5,03 м²<br>
+                           В пачке: 36 шт.<br>
+                           Цена за м²: 464,00 ₽
+                        </p>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart" data-id="10911" data-name="ЛДСП 16мм Бодега Белая 3180" data-price="2333">В корзину</button>
+                            <button class="btn btn-small btn-outline calculate-product" data-id="10911" data-price-m2="464">Калькулятор</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 - For custom search -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>Поиск материалов</h3>
+                        <div class="product-code">Любой материал и цвет</div>
+                        <div class="product-price">Индивидуальный расчет</div>
+                        <p>Не нашли нужный материал в каталоге?<br>
+                           Используйте наш калькулятор для расчета стоимости любого материала по вашим параметрам.
+                        </p>
+                        <div class="product-actions">
+                            <button class="btn btn-small" id="openCustomCalculator">Расчет материала</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator">
+        <div class="container">
+            <div class="section-title">
+                <h2>Калькулятор материалов</h2>
+            </div>
+            
+            <!-- Поиск материалов -->
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="materialSearch" placeholder="Введите название материала, например: 'Дуб шампань' или 'Белый глянец'">
+                    <button id="searchMaterialBtn">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+            
+            <div class="calculator-container">
+                <div class="calculator-tabs">
+                    <button class="calculator-tab active" data-tab="standard">Стандартные материалы</button>
+                    <button class="calculator-tab" data-tab="custom">Произвольный материал</button>
+                </div>
+                
+                <div id="standardCalculator" class="calculator-content">
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label for="materialSelect">Материал</label>
+                            <select id="materialSelect">
+                                <option value="10957" data-price-m2="416">ЛДСП 16мм Дуб Паллада (416 ₽/м²)</option>
+                                <option value="10911" data-price-m2="464">ЛДСП 16мм Бодега Белая 3180 (464 ₽/м²)</option>
+                                <option value="karamel" data-price-m2="480">Карамель ЛДСП (480 ₽/м²)</option>
+                                <option value="yasen-koimbra" data-price-m2="520">Ясень Коимбра ЛДСП (520 ₽/м²)</option>
+                                <option value="yasen-ankor" data-price-m2="510">Ясень Анкор ЛДСП (510 ₽/м²)</option>
+                                <option value="dub-sharmoni" data-price-m2="540">Дуб Шамони ЛДСП (540 ₽/м²)</option>
+                                <option value="super-white" data-price-m2="490">Супер белый ЛДСП (490 ₽/м²)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="thickness">Толщина (мм)</label>
+                            <select id="thickness">
+                                <option value="16">16 мм</option>
+                                <option value="18">18 мм</option>
+                                <option value="22">22 мм</option>
+                                <option value="25">25 мм</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="quantity">Количество листов (шт)</label>
+                            <input type="number" id="quantity" min="1" value="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="area">Площадь одного листа (м²)</label>
+                            <input type="number" id="area" min="0.1" max="100" step="0.1" value="5.03">
+                        </div>
+                        
+                        <div class="form-group price-locked">
+                            <label for="pricePerM2">Цена за м² (фиксированная)</label>
+                            <input type="text" id="pricePerM2" class="price-field" value="416 ₽" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="calculator-results">
+                        <h3>Результаты расчета</h3>
+                        <div class="result-row">
+                            <span>Количество листов:</span>
+                            <span id="resultQuantity">1 шт</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Площадь:</span>
+                            <span id="resultArea">5.03 м²</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Объем:</span>
+                            <span id="resultVolume">0.0805 м³</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Вес (при плотности 650 кг/м³):</span>
+                            <span id="resultWeight">52.33 кг</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Итоговая стоимость:</span>
+                            <span id="resultCost">2 095 ₽</span>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn" id="addCalculatedToCart">Добавить в корзину</button>
+                    </div>
+                </div>
+                
+                <div id="customCalculator" class="calculator-content" style="display: none;">
+                    <div class="calculator-form">
+                        <div class="form-group">
+                            <label for="customMaterialName">Название материала</label>
+                            <input type="text" id="customMaterialName" placeholder="Введите название материала">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customMaterialColor">Цвет / Декор</label>
+                            <input type="text" id="customMaterialColor" placeholder="Введите цвет материала">
+                        </div>
+                        
+                        <div class="form-group price-locked">
+                            <label for="customPrice">Цена за м² (₽) - выберите из списка</label>
+                            <select id="customPrice">
+                                <option value="400">400 ₽/м²</option>
+                                <option value="416" selected>416 ₽/м² (Дуб Паллада)</option>
+                                <option value="464">464 ₽/м² (Бодега Белая)</option>
+                                <option value="480">480 ₽/м² (Карамель)</option>
+                                <option value="490">490 ₽/м² (Супер белый)</option>
+                                <option value="510">510 ₽/м² (Ясень Анкор)</option>
+                                <option value="520">520 ₽/м² (Ясень Коимбра)</option>
+                                <option value="540">540 ₽/м² (Дуб Шамони)</option>
+                                <option value="560">560 ₽/м² (Премиум)</option>
+                                <option value="600">600 ₽/м² (Эксклюзив)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customThickness">Толщина (мм)</label>
+                            <input type="number" id="customThickness" min="8" max="40" value="16">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customQuantity">Количество листов (шт)</label>
+                            <input type="number" id="customQuantity" min="1" value="1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="customArea">Площадь одного листа (м²)</label>
+                            <input type="number" id="customArea" min="0.1" max="100" step="0.1" value="5.03">
+                        </div>
+                    </div>
+                    
+                    <div class="calculator-results">
+                        <h3>Результаты расчета</h3>
+                        <div class="result-row">
+                            <span>Материал:</span>
+                            <span id="customResultMaterial">-</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Количество листов:</span>
+                            <span id="customResultQuantity">1 шт</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Площадь:</span>
+                            <span id="customResultArea">5.03 м²</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Объем:</span>
+                            <span id="customResultVolume">0.0805 м³</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Вес (при плотности 650 кг/м³):</span>
+                            <span id="customResultWeight">52.33 кг</span>
+                        </div>
+                        <div class="result-row">
+                            <span>Итоговая стоимость:</span>
+                            <span id="customResultCost">2 095 ₽</span>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn" id="addCustomToCart">Добавить в корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Мебельный конфигуратор -->
+    <section id="furniture" class="furniture-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Конфигуратор мебели</h2>
+                <p>Соберите мебель по вашим параметрам с автоматическим расчетом стоимости</p>
+            </div>
+            
+            <div class="furniture-tabs">
+                <button class="furniture-tab active" data-furniture="wardrobe">Шкаф</button>
+                <button class="furniture-tab" data-furniture="table">Стол</button>
+                <button class="furniture-tab" data-furniture="chest">Тумба</button>
+            </div>
+            
+            <!-- Шкаф -->
+            <div id="wardrobe-config" class="furniture-config active">
+                <div class="config-form">
+                    <div class="config-group">
+                        <label>Тип шкафа:</label>
+                        <select id="wardrobe-type" class="config-select">
+                            <option value="closed">Закрытый</option>
+                            <option value="open">Открытый</option>
+                            <option value="combined_open">Комбинированный с открытыми полками</option>
+                            <option value="combined_glass">Комбинированный (стекло + двери)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Количество уровней:</label>
+                        <select id="wardrobe-levels" class="config-select">
+                            <option value="1">1 уровень</option>
+                            <option value="2">2 уровня</option>
+                            <option value="3" selected>3 уровня</option>
+                            <option value="4">4 уровня</option>
+                            <option value="5">5 уровней</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Количество дверей:</label>
+                        <select id="wardrobe-doors" class="config-select">
+                            <option value="1">1 дверь</option>
+                            <option value="2" selected>2 двери</option>
+                            <option value="3">3 двери</option>
+                            <option value="4">4 двери</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Материал ЛДСП:</label>
+                        <select id="wardrobe-material" class="config-select">
+                            <option value="10957">ЛДСП 16мм Дуб Паллада</option>
+                            <option value="10911">ЛДСП 16мм Бодега Белая</option>
+                            <option value="karamel">Карамель ЛДСП</option>
+                            <option value="yasen">Ясень Коимбра ЛДСП</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Размеры (ШхГхВ):</label>
+                        <select id="wardrobe-size" class="config-select">
+                            <option value="1800x600x2200">1800x600x2200 мм</option>
+                            <option value="2000x600x2200" selected>2000x600x2200 мм</option>
+                            <option value="2200x600x2200">2200x600x2200 мм</option>
+                            <option value="2400x600x2200">2400x600x2200 мм</option>
+                            <option value="custom">Свои размеры</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Кастомные размеры для шкафа -->
+                <div class="custom-size-container" id="wardrobe-custom-size" style="display: none;">
+                    <div class="custom-size-fields">
+                        <div class="size-input-group">
+                            <label>Ширина (мм)</label>
+                            <input type="number" id="wardrobe-custom-width" min="500" max="3000" value="2000">
+                        </div>
+                        <div class="size-input-group">
+                            <label>Глубина (мм)</label>
+                            <input type="number" id="wardrobe-custom-depth" min="400" max="1000" value="600">
+                        </div>
+                        <div class="size-input-group">
+                            <label>Высота (мм)</label>
+                            <input type="number" id="wardrobe-custom-height" min="1000" max="2500" value="2200">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="furniture-result">
+                    <h3>Расчет стоимости шкафа</h3>
+                    <div class="furniture-details">
+                        <div class="detail-row">
+                            <span>Базовая стоимость материала:</span>
+                            <span id="wardrobe-base-cost">4 818 ₽</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Коэффициент сложности (2.3x):</span>
+                            <span id="wardrobe-factor">2.3x</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Наценка за сборку (30%):</span>
+                            <span id="wardrobe-assembly">1 445 ₽</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Фурнитура (ручки, петли):</span>
+                            <span id="wardrobe-hardware">2 500 ₽</span>
+                        </div>
+                        <div class="detail-row total">
+                            <span>Итого стоимость шкафа:</span>
+                            <span id="wardrobe-total">8 763 ₽</span>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn" id="add-wardrobe-to-cart">Добавить шкаф в корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Стол -->
+            <div id="table-config" class="furniture-config">
+                <div class="config-form">
+                    <div class="config-group">
+                        <label>Размер стола (ШхГхВ):</label>
+                        <select id="table-size" class="config-select">
+                            <option value="1200x600x750">1200x600x750 мм</option>
+                            <option value="1400x600x750" selected>1400x600x750 мм</option>
+                            <option value="1200x700x750">1200x700x750 мм</option>
+                            <option value="1400x700x750">1400x700x750 мм</option>
+                            <option value="custom">Свои размеры</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Тип стола:</label>
+                        <select id="table-type" class="config-select">
+                            <option value="writing">Письменный</option>
+                            <option value="computer" selected>Компьютерный</option>
+                            <option value="dining">Обеденный</option>
+                            <option value="office">Офисный</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Количество ящиков:</label>
+                        <select id="table-drawers" class="config-select">
+                            <option value="0">Без ящиков</option>
+                            <option value="1">1 ящик</option>
+                            <option value="2" selected>2 ящика</option>
+                            <option value="3">3 ящика</option>
+                            <option value="4">4 ящика</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Материал столешницы:</label>
+                        <select id="table-material" class="config-select">
+                            <option value="10957">ЛДСП 16мм Дуб Паллада</option>
+                            <option value="10911">ЛДСП 16мм Бодега Белая</option>
+                            <option value="karamel">Карамель ЛДСП</option>
+                            <option value="yasen">Ясень Коимбра ЛДСП</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Цвет ножек:</label>
+                        <div class="color-palette" id="table-legs-colors">
+                            <div class="color-option" data-color="black" style="background-color: #000000;"></div>
+                            <div class="color-option" data-color="white" style="background-color: #ffffff; border: 1px solid #ddd;"></div>
+                            <div class="color-option" data-color="chrome" style="background: linear-gradient(45deg, #d4d4d4, #f0f0f0);"></div>
+                            <div class="color-option" data-color="brown" style="background-color: #8B4513;"></div>
+                            <div class="color-option" data-color="gray" style="background-color: #808080;"></div>
+                            <div class="color-option" data-color="silver" style="background: linear-gradient(45deg, #c0c0c0, #e0e0e0);"></div>
+                            <div class="color-option" data-color="gold" style="background: linear-gradient(45deg, #FFD700, #FFEC8B);"></div>
+                            <div class="color-option" data-color="walnut" style="background-color: #5C4033;"></div>
+                        </div>
+                        <input type="hidden" id="table-legs-color" value="white">
+                    </div>
+                </div>
+                
+                <!-- Кастомные размеры для стола -->
+                <div class="custom-size-container" id="table-custom-size" style="display: none;">
+                    <div class="custom-size-fields">
+                        <div class="size-input-group">
+                            <label>Ширина (мм)</label>
+                            <input type="number" id="table-custom-width" min="800" max="2500" value="1400">
+                        </div>
+                        <div class="size-input-group">
+                            <label>Глубина (мм)</label>
+                            <input type="number" id="table-custom-depth" min="500" max="1200" value="600">
+                        </div>
+                        <div class="size-input-group">
+                            <label>Высота (мм)</label>
+                            <input type="number" id="table-custom-height" min="700" max="900" value="750">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="furniture-result">
+                    <h3>Расчет стоимости стола</h3>
+                    <div class="furniture-details">
+                        <div class="detail-row">
+                            <span>Стоимость столешницы:</span>
+                            <span id="table-top-cost">1 150 ₽</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Ножки (4 шт):</span>
+                            <span id="table-legs-cost">2 400 ₽</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Ящики (система направляющих):</span>
+                            <span id="table-drawers-cost">1 600 ₽</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Сборка:</span>
+                            <span id="table-assembly">1 500 ₽</span>
+                        </div>
+                        <div class="detail-row total">
+                            <span>Итого стоимость стола:</span>
+                            <span id="table-total">6 650 ₽</span>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn" id="add-table-to-cart">Добавить стол в корзину</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Тумба -->
+            <div id="chest-config" class="furniture-config">
+                <div class="config-form">
+                    <div class="config-group">
+                        <label>Тип тумбы:</label>
+                        <select id="chest-type" class="config-select">
+                            <option value="mobile">Мобильная (на колесиках)</option>
+                            <option value="stationary" selected>Приставная</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Конфигурация:</label>
+                        <select id="chest-configuration" class="config-select">
+                            <option value="3drawers">3 ящика</option>
+                            <option value="4drawers" selected>4 ящика</option>
+                            <option value="2drawers_1door">2 ящика + 1 дверца</option>
+                            <option value="1drawer_2doors">1 ящик + 2 дверцы</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Цвет ЛДСП:</label>
+                        <div class="color-palette" id="chest-colors-palette">
+                            <!-- Белые оттенки -->
+                            <div class="color-option" data-color="white" style="background-color: #ffffff; border: 1px solid #ddd;">
+                                <div class="color-name">Белый</div>
+                            </div>
+                            <div class="color-option" data-color="ivory" style="background-color: #FFFFF0; border: 1px solid #ddd;">
+                                <div class="color-name">Айвори</div>
+                            </div>
+                            <div class="color-option" data-color="pearl" style="background-color: #F0F0F0; border: 1px solid #ddd;">
+                                <div class="color-name">Жемчуг</div>
+                            </div>
+                            
+                            <!-- Дубовые оттенки -->
+                            <div class="color-option" data-color="light_oak" style="background-color: #D2B48C;">
+                                <div class="color-name">Светлый дуб</div>
+                            </div>
+                            <div class="color-option" data-color="oak" style="background-color: #C19A6B;">
+                                <div class="color-name">Дуб</div>
+                            </div>
+                            <div class="color-option" data-color="dark_oak" style="background-color: #8B7355;">
+                                <div class="color-name">Темный дуб</div>
+                            </div>
+                            <div class="color-option" data-color="golden_oak" style="background-color: #E6BE8A;">
+                                <div class="color-name">Золотой дуб</div>
+                            </div>
+                            
+                            <!-- Ореховые оттенки -->
+                            <div class="color-option" data-color="walnut" style="background-color: #5C4033;">
+                                <div class="color-name">Орех</div>
+                            </div>
+                            <div class="color-option" data-color="light_walnut" style="background-color: #8B7355;">
+                                <div class="color-name">Светлый орех</div>
+                            </div>
+                            
+                            <!-- Венге -->
+                            <div class="color-option" data-color="wenge" style="background-color: #3B2F2F;">
+                                <div class="color-name">Венге</div>
+                            </div>
+                            <div class="color-option" data-color="dark_wenge" style="background-color: #2A1F1F;">
+                                <div class="color-name">Темный венге</div>
+                            </div>
+                            
+                            <!-- Ясень -->
+                            <div class="color-option" data-color="ash" style="background-color: #D3D3D3;">
+                                <div class="color-name">Ясень</div>
+                            </div>
+                            <div class="color-option" data-color="gray_ash" style="background-color: #A9A9A9;">
+                                <div class="color-name">Серый ясень</div>
+                            </div>
+                            
+                            <!-- Вишня -->
+                            <div class="color-option" data-color="cherry" style="background-color: #A52A2A;">
+                                <div class="color-name">Вишня</div>
+                            </div>
+                            <div class="color-option" data-color="dark_cherry" style="background-color: #8B0000;">
+                                <div class="color-name">Темная вишня</div>
+                            </div>
+                            
+                            <!-- Клен -->
+                            <div class="color-option" data-color="maple" style="background-color: #F5DEB3;">
+                                <div class="color-name">Клен</div>
+                            </div>
+                            
+                            <!-- Бук -->
+                            <div class="color-option" data-color="beech" style="background-color: #DEB887;">
+                                <div class="color-name">Бук</div>
+                            </div>
+                            
+                            <!-- Ольха -->
+                            <div class="color-option" data-color="alder" style="background-color: #8B5A2B;">
+                                <div class="color-name">Ольха</div>
+                            </div>
+                            
+                            <!-- Серые оттенки -->
+                            <div class="color-option" data-color="light_gray" style="background-color: #D3D3D3;">
+                                <div class="color-name">Светло-серый</div>
+                            </div>
+                            <div class="color-option" data-color="gray" style="background-color: #808080;">
+                                <div class="color-name">Серый</div>
+                            </div>
+                            <div class="color-option" data-color="dark_gray" style="background-color: #696969;">
+                                <div class="color-name">Темно-серый</div>
+                            </div>
+                            <div class="color-option" data-color="anthracite" style="background-color: #383838;">
+                                <div class="color-name">Антрацит</div>
+                            </div>
+                            
+                            <!-- Черные оттенки -->
+                            <div class="color-option" data-color="black" style="background-color: #000000;">
+                                <div class="color-name">Черный</div>
+                            </div>
+                            <div class="color-option" data-color="graphite" style="background-color: #1C1C1C;">
+                                <div class="color-name">Графит</div>
+                            </div>
+                            
+                            <!-- Коричневые оттенки -->
+                            <div class="color-option" data-color="brown" style="background-color: #8B4513;">
+                                <div class="color-name">Коричневый</div>
+                            </div>
+                            <div class="color-option" data-color="chocolate" style="background-color: #D2691E;">
+                                <div class="color-name">Шоколад</div>
+                            </div>
+                            <div class="color-option" data-color="cognac" style="background-color: #9A463D;">
+                                <div class="color-name">Коньяк</div>
+                            </div>
+                            
+                            <!-- Бежевые оттенки -->
+                            <div class="color-option" data-color="beige" style="background-color: #F5F5DC;">
+                                <div class="color-name">Бежевый</div>
+                            </div>
+                            <div class="color-option" data-color="sand" style="background-color: #F4A460;">
+                                <div class="color-name">Песок</div>
+                            </div>
+                            
+                            <!-- Зеленые оттенки -->
+                            <div class="color-option" data-color="olive" style="background-color: #556B2F;">
+                                <div class="color-name">Олива</div>
+                            </div>
+                            <div class="color-option" data-color="mint" style="background-color: #98FB98;">
+                                <div class="color-name">Мята</div>
+                            </div>
+                            
+                            <!-- Синие оттенки -->
+                            <div class="color-option" data-color="blue" style="background-color: #4682B4;">
+                                <div class="color-name">Синий</div>
+                            </div>
+                            <div class="color-option" data-color="navy" style="background-color: #000080;">
+                                <div class="color-name">Темно-синий</div>
+                            </div>
+                            
+                            <!-- Красные оттенки -->
+                            <div class="color-option" data-color="red" style="background-color: #B22222;">
+                                <div class="color-name">Красный</div>
+                            </div>
+                            <div class="color-option" data-color="burgundy" style="background-color: #800000;">
+                                <div class="color-name">Бордо</div>
+                            </div>
+                            
+                            <!-- Эксклюзивные -->
+                            <div class="color-option" data-color="metallic" style="background: linear-gradient(45deg, #c0c0c0, #e0e0e0);">
+                                <div class="color-name">Металлик</div>
+                            </div>
+                            <div class="color-option" data-color="glossy_white" style="background-color: #ffffff; box-shadow: inset 0 0 10px rgba(0,0,0,0.1);">
+                                <div class="color-name">Белый глянец</div>
+                            </div>
+                            <div class="color-option" data-color="glossy_black" style="background-color: #000000; box-shadow: inset 0 0 10px rgba(255,255,255,0.1);">
+                                <div class="color-name">Черный глянец</div>
+                            </div>
+                        </div>
+                        <input type="hidden" id="chest-color" value="white">
+                        
+                        <!-- Поле для своего цвета -->
+                        <div class="custom-color-input" style="margin-top: 20px;">
+                            <label>Или введите свой цвет:</label>
+                            <input type="text" id="chest-custom-color" placeholder="Например: Морской волны, Светло-коричневый" style="width: 100%; padding: 10px; margin-top: 5px;">
+                        </div>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Материал ЛДСП:</label>
+                        <select id="chest-material" class="config-select">
+                            <option value="10957">ЛДСП 16мм Дуб Паллада</option>
+                            <option value="10911">ЛДСП 16мм Бодега Белая</option>
+                            <option value="karamel">Карамель ЛДСП</option>
+                        </select>
+                    </div>
+                    
+                    <div class="config-group">
+                        <label>Размеры (ШхГхВ):</label>
+                        <select id="chest-size" class="config-select">
+                            <option value="600x400x800">600x400x800 мм</option>
+                            <option value="800x400x800" selected>800x400x800 мм</option>
+                            <option value="1000x400x800">1000x400x800 мм</option>
+                            <option value="1200x400x800">1200x400x800 мм</option>
+                            <option value="custom">Свои размеры</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Кастомные размеры для тумбы -->
+                <div class="custom-size-container" id="chest-custom-size" style="display: none;">
+                    <div class="custom-size-fields">
+                        <div class="size-input-group">
+                            <label>Ширина (мм)</label>
+                            <input type="number" id="chest-custom-width" min="400" max="2000" value="800">
+                        </div>
+                        <div class="size-input-group">
+                            <label>Глубина (мм)</label>
+                            <input type="number" id="chest-custom-depth" min="300" max="800" value="400">
+                        </div>
+                        <div class="size-input-group">
+                            <label>Высота (мм)</label>
+                            <input type="number" id="chest-custom-height" min="500" max="1500" value="800">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="furniture-result">
+                    <h3>Расчет стоимости тумбы</h3>
+                    <div class="furniture-details">
+                        <div class="detail-row">
+                            <span>Стоимость материала:</span>
+                            <span id="chest-material-cost">1 466 ₽</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Фурнитура (направляющие, ручки):</span>
+                            <span id="chest-hardware">1 800 ₽</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Колесики (для мобильной):</span>
+                            <span id="chest-wheels">0 ₽</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Сборка:</span>
+                            <span id="chest-assembly">1 200 ₽</span>
+                        </div>
+                        <div class="detail-row total">
+                            <span>Итого стоимость тумбы:</span>
+                            <span id="chest-total">4 466 ₽</span>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn" id="add-chest-to-cart">Добавить тумбу в корзину</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-shopping-cart"></i> Корзина заказов</h3>
+                <button class="close-modal" id="closeCartModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="cartItemsContainer">
+                    <!-- Cart items will be inserted here -->
+                    <div id="emptyCartMessage">
+                        <p style="text-align: center; padding: 40px 0;">Ваша корзина пуста</p>
+                    </div>
+                </div>
+                
+                <div class="cart-summary">
+                    <h4>Итоговая сумма: <span id="cartTotal">0</span> ₽</h4>
+                    
+                    <div class="payment-methods">
+                        <h4>Способ оплаты:</h4>
+                        <div class="payment-method">
+                            <input type="radio" id="cashOnDelivery" name="payment" value="cash" checked>
+                            <label for="cashOnDelivery">Наличными при получении</label>
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" id="cardOnline" name="payment" value="card">
+                            <label for="cardOnline">Картой на сайте</label>
+                        </div>
+                    </div>
+                    
+                    <div class="delivery-methods">
+                        <h4>Способ получения:</h4>
+                        <div class="delivery-method">
+                            <input type="radio" id="pickup" name="delivery" value="pickup" checked>
+                            <label for="pickup">Самовывоз</label>
+                        </div>
+                        <div class="delivery-method">
+                            <input type="radio" id="courier" name="delivery" value="courier">
+                            <label for="courier">Курьером</label>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn" id="checkoutBtn">Оформить заказ</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="modal" id="profileModal">
+        <div class="modal-content profile-modal-content">
+            <div class="modal-header">
+                <div class="profile-header-title">
+                    <i class="fas fa-user-circle"></i>
+                    <h3>Личный кабинет</h3>
+                </div>
+                <button class="close-modal" id="closeProfileModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-nav">
+                    <button class="active" data-section="profile-main"><i class="fas fa-id-card"></i> Профиль</button>
+                    <button data-section="profile-balance"><i class="fas fa-wallet"></i> Баланс</button>
+                    <button data-section="profile-cards"><i class="fas fa-credit-card"></i> Карты</button>
+                    <button data-section="profile-offers"><i class="fas fa-gift"></i> Акции</button>
+                </div>
+
+                <!-- Профиль -->
+                <div class="profile-section active" id="profile-main">
+                    <div class="profile-grid">
+                        <div class="profile-block">
+                            <h4>Вход и регистрация</h4>
+                            <div class="auth-toggle">
+                                <button class="active" id="toggleLogin">Вход</button>
+                                <button id="toggleRegister">Регистрация</button>
+                            </div>
+
+                            <form id="loginForm">
+                                <div class="profile-form">
+                                    <div class="form-group">
+                                        <label for="loginIdentifier">Email или телефон</label>
+                                        <input type="text" id="loginIdentifier" placeholder="example@mail.ru или +7...">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="loginPassword">Пароль</label>
+                                        <input type="password" id="loginPassword" placeholder="Введите пароль">
+                                    </div>
+                                    <button type="submit" class="btn btn-small" style="width: 100%; margin-top: 8px;">Войти</button>
+                                </div>
+                            </form>
+
+                            <form id="registerForm" style="display: none;">
+                                <div class="profile-form">
+                                    <div class="form-group">
+                                        <label for="regName">Имя</label>
+                                        <input type="text" id="regName" placeholder="Как к вам обращаться">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="regEmail">Email</label>
+                                        <input type="email" id="regEmail" placeholder="example@mail.ru">
+                                        <div class="form-hint">Используется для входа и уведомлений</div>
+                                        <div class="form-error" id="regEmailError"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="regPhone">Телефон</label>
+                                        <input type="tel" id="regPhone" placeholder="+7XXXXXXXXXX">
+                                        <div class="form-hint">Формат: +7 и 10 цифр или 8 и 10 цифр</div>
+                                        <div class="form-error" id="regPhoneError"></div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="regPassword">Пароль</label>
+                                        <input type="password" id="regPassword" placeholder="Минимум 6 символов">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="regPasswordConfirm">Повторите пароль</label>
+                                        <input type="password" id="regPasswordConfirm" placeholder="Повторите пароль">
+                                    </div>
+                                    <button type="submit" class="btn btn-small" style="width: 100%; margin-top: 8px;">Создать аккаунт</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="profile-block">
+                            <h4>Данные профиля</h4>
+                            <p id="profileStatus" class="form-hint" style="margin-bottom: 10px;">Вы не авторизованы. Войдите или зарегистрируйтесь, чтобы сохранить данные.</p>
+                            <form id="profileDataForm" class="profile-form">
+                                <div class="form-group">
+                                    <label for="profileName">Имя</label>
+                                    <input type="text" id="profileName" placeholder="Имя пользователя">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileEmail">Email</label>
+                                    <input type="email" id="profileEmail" placeholder="example@mail.ru">
+                                    <div class="form-error" id="profileEmailError"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profilePhone">Телефон</label>
+                                    <input type="tel" id="profilePhone" placeholder="+7XXXXXXXXXX">
+                                    <div class="form-error" id="profilePhoneError"></div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profileAddress">Адрес доставки</label>
+                                    <textarea id="profileAddress" placeholder="Город, улица, дом, квартира"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-small" style="margin-top: 8px;">Сохранить профиль</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Баланс -->
+                <div class="profile-section" id="profile-balance">
+                    <div class="profile-block">
+                        <h4>Баланс аккаунта</h4>
+                        <div class="badge-pill" style="margin-bottom: 5px;">Внутренний баланс для быстрых оплат</div>
+                        <div class="balance-value" id="balanceValue">0 ₽</div>
+                        <button class="btn btn-small" id="topupToggleBtn">Пополнить баланс</button>
+
+                        <div id="topupFormContainer" style="margin-top: 15px; display: none;">
+                            <form id="topupForm" class="profile-form">
+                                <div class="form-group">
+                                    <label for="topupAmount">Сумма пополнения, ₽</label>
+                                    <input type="number" id="topupAmount" min="100" step="50" placeholder="Например, 1000">
+                                    <div class="form-hint">Минимальная сумма 100 ₽</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="topupMethod">Способ пополнения</label>
+                                    <select id="topupMethod">
+                                        <option value="card">Банковская карта</option>
+                                        <option value="sbp">СБП</option>
+                                        <option value="cash">Наличными при получении</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-small" style="margin-top: 4px;">Пополнить</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карты -->
+                <div class="profile-section" id="profile-cards">
+                    <div class="profile-grid">
+                        <div class="profile-block">
+                            <h4>Привязанные карты</h4>
+                            <form id="cardForm" class="profile-form">
+                                <div class="form-group">
+                                    <label for="cardHolder">Держатель карты</label>
+                                    <input type="text" id="cardHolder" placeholder="Как на карте">
+                                </div>
+                                <div class="form-group">
+                                    <label for="cardNumber">Номер карты</label>
+                                    <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19">
+                                    <div class="form-hint">Только цифры, 16 символов</div>
+                                    <div class="form-error" id="cardNumberError"></div>
+                                </div>
+                                <div class="form-group" style="display: flex; gap: 10px;">
+                                    <div style="flex: 1;">
+                                        <label for="cardExpiry">Срок действия</label>
+                                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                                        <div class="form-error" id="cardExpiryError"></div>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <label for="cardCvv">CVV</label>
+                                        <input type="password" id="cardCvv" placeholder="***" maxlength="3">
+                                        <div class="form-error" id="cardCvvError"></div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-small" style="margin-top: 4px;">Сохранить карту</button>
+                            </form>
+                        </div>
+
+                        <div class="profile-block">
+                            <h4>Сохранённые карты</h4>
+                            <p class="form-hint">Мы храним только последние цифры карты и тип. Полные данные не сохраняются.</p>
+                            <div class="cards-list" id="cardsList">
+                                <div class="form-hint">У вас пока нет сохранённых карт.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Акции -->
+                <div class="profile-section" id="profile-offers">
+                    <div class="profile-block">
+                        <h4>Ваши доступные акции</h4>
+                        <p class="form-hint">Акции рассчитываются автоматически в зависимости от суммы корзины и баланса.</p>
+                        <div class="offers-list" id="offersList">
+                            <!-- Будет заполняться скриптом -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>REMI.Mebel.SPB</h3>
+                    <p>Более 15 лет на рынке мебельных материалов. Высокое качество, индивидуальный подход и лучшие цены.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><i class="fas fa-phone-alt"></i> <a href="tel:+74999990186">+7(499) 999-01-86</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Санкт-Петербург, ул. Мебельная, 15</li>
+                        <li><i class="fas fa-clock"></i> Пн-Пт: 9:00-20:00, Сб-Вс: 10:00-18:00</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Разделы сайта</h3>
+                    <ul>
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#products">Каталог</a></li>
+                        <li><a href="#calculator">Прайсы</a></li>
+                        <li><a href="#furniture">Мебель</a></li>
+                        <li><a href="#payment">Оплата и получение</a></li>
+                        <li><a href="#warehouses">Склады</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 REMI.Mebel.SPB. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification element -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Cart & profile functionality
+        let cart = [];
+        let cartTotal = 0;
+
+        let users = [];
+        let currentUserId = null;
+
+        // DOM Elements
+        const profileBtn = document.getElementById('profileBtn');
+        const cartModal = document.getElementById('cartModal');
+        const closeCartModal = document.getElementById('closeCartModal');
+        const cartItemsContainer = document.getElementById('cartItemsContainer');
+        const emptyCartMessage = document.getElementById('emptyCartMessage');
+        const cartTotalElement = document.getElementById('cartTotal');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        const addCalculatedToCartBtn = document.getElementById('addCalculatedToCart');
+        const addCustomToCartBtn = document.getElementById('addCustomToCart');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const calculatorTabs = document.querySelectorAll('.calculator-tab');
+        const standardCalculator = document.getElementById('standardCalculator');
+        const customCalculator = document.getElementById('customCalculator');
+        const openCustomCalculatorBtn = document.getElementById('openCustomCalculator');
+        const furnitureTabs = document.querySelectorAll('.furniture-tab');
+        const furnitureConfigs = document.querySelectorAll('.furniture-config');
+        const materialSearchInput = document.getElementById('materialSearch');
+        const searchMaterialBtn = document.getElementById('searchMaterialBtn');
+        const searchResults = document.getElementById('searchResults');
+
+        // Nav buttons
+        const cartBtn = document.getElementById('cartBtn');
+        const promotionsBtn = document.getElementById('promotionsBtn');
+        const deliveryBtn = document.getElementById('deliveryBtn');
+        const paymentBtn = document.getElementById('paymentBtn');
+        const favoritesBtn = document.getElementById('favoritesBtn');
+
+        // Profile modal elements
+        const profileModal = document.getElementById('profileModal');
+        const closeProfileModal = document.getElementById('closeProfileModal');
+        const profileNavButtons = document.querySelectorAll('.profile-nav button');
+        const profileSections = document.querySelectorAll('.profile-section');
+
+        const toggleLoginBtn = document.getElementById('toggleLogin');
+        const toggleRegisterBtn = document.getElementById('toggleRegister');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+
+        const regEmailInput = document.getElementById('regEmail');
+        const regPhoneInput = document.getElementById('regPhone');
+        const regEmailError = document.getElementById('regEmailError');
+        const regPhoneError = document.getElementById('regPhoneError');
+
+        const profileStatus = document.getElementById('profileStatus');
+        const profileNameInput = document.getElementById('profileName');
+        const profileEmailInput = document.getElementById('profileEmail');
+        const profilePhoneInput = document.getElementById('profilePhone');
+        const profileAddressInput = document.getElementById('profileAddress');
+        const profileEmailError = document.getElementById('profileEmailError');
+        const profilePhoneError = document.getElementById('profilePhoneError');
+        const profileDataForm = document.getElementById('profileDataForm');
+
+        const balanceValueElement = document.getElementById('balanceValue');
+        const topupToggleBtn = document.getElementById('topupToggleBtn');
+        const topupFormContainer = document.getElementById('topupFormContainer');
+        const topupForm = document.getElementById('topupForm');
+        const topupAmountInput = document.getElementById('topupAmount');
+        const topupMethodSelect = document.getElementById('topupMethod');
+
+        const cardForm = document.getElementById('cardForm');
+        const cardHolderInput = document.getElementById('cardHolder');
+        const cardNumberInput = document.getElementById('cardNumber');
+        const cardExpiryInput = document.getElementById('cardExpiry');
+        const cardCvvInput = document.getElementById('cardCvv');
+        const cardNumberError = document.getElementById('cardNumberError');
+        const cardExpiryError = document.getElementById('cardExpiryError');
+        const cardCvvError = document.getElementById('cardCvvError');
+        const cardsList = document.getElementById('cardsList');
+
+        const offersList = document.getElementById('offersList');
+
+        // Open profile modal
+        profileBtn.addEventListener('click', () => {
+            profileModal.classList.add('active');
+            updateProfileUI();
+        });
+
+        // Open cart modal
+        cartBtn.addEventListener('click', () => {
+            cartModal.classList.add('active');
+            updateCartDisplay();
+        });
+        
+        // Close cart modal
+        closeCartModal.addEventListener('click', () => {
+            cartModal.classList.remove('active');
+        });
+
+        // Close profile modal
+        closeProfileModal.addEventListener('click', () => {
+            profileModal.classList.remove('active');
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === cartModal) {
+                cartModal.classList.remove('active');
+            }
+            if (e.target === profileModal) {
+                profileModal.classList.remove('active');
+            }
+        });
+        
+        // Add product to cart
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const id = button.getAttribute('data-id');
+                const name = button.getAttribute('data-name');
+                const price = parseInt(button.getAttribute('data-price'));
+                
+                addToCart(id, name, price, 1);
+                
+                // Show notification
+                showNotification(`Товар "${name}" добавлен в корзину`);
+            });
+        });
+        
+        // Add calculated product to cart
+        addCalculatedToCartBtn.addEventListener('click', () => {
+            const materialSelect = document.getElementById('materialSelect');
+            const selectedOption = materialSelect.options[materialSelect.selectedIndex];
+            const materialName = selectedOption.text;
+            const quantity = parseInt(document.getElementById('quantity').value);
+            const area = parseFloat(document.getElementById('area').value);
+            const cost = parseInt(document.getElementById('resultCost').textContent.replace(/\s|₽/g, ''));
+            
+            addToCart('calc_' + Date.now(), materialName, cost, quantity);
+            showNotification(`Расчитанный материал "${materialName}" добавлен в корзину`);
+        });
+        
+        // Add custom material to cart
+        addCustomToCartBtn.addEventListener('click', () => {
+            const materialName = document.getElementById('customMaterialName').value || 'Произвольный материал';
+            const materialColor = document.getElementById('customMaterialColor').value;
+            const quantity = parseInt(document.getElementById('customQuantity').value);
+            const cost = parseInt(document.getElementById('customResultCost').textContent.replace(/\s|₽/g, ''));
+            
+            const fullName = materialColor ? `${materialName} (${materialColor})` : materialName;
+            
+            addToCart('custom_' + Date.now(), fullName, cost, quantity);
+            showNotification(`Материал "${fullName}" добавлен в корзину`);
+        });
+        
+        // Checkout button
+        checkoutBtn.addEventListener('click', () => {
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            const deliveryMethod = document.querySelector('input[name="delivery"]:checked').value;
+            
+            let paymentText = paymentMethod === 'cash' ? 'Наличными при получении' : 'Картой на сайте';
+            let deliveryText = deliveryMethod === 'pickup' ? 'Самовывоз' : 'Курьером';
+            
+            if (cart.length === 0) {
+                showNotification('Ваша корзина пуста. Добавьте товары перед оформлением.', 'error');
+                return;
+            }
+            
+            // Красивое оформление заказа без alert/confirm
+            showNotification(`Заказ на сумму ${cartTotal.toLocaleString('ru-RU')} ₽ оформлен. Оплата: ${paymentText}, получение: ${deliveryText}.`, 'success');
+            cart = [];
+            cartTotal = 0;
+            updateCartDisplay();
+            cartModal.classList.remove('active');
+        });
+        
+        // Calculator tabs
+        calculatorTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                calculatorTabs.forEach(t => t.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                tab.classList.add('active');
+                
+                // Show corresponding calculator
+                const tabId = tab.getAttribute('data-tab');
+                if (tabId === 'standard') {
+                    standardCalculator.style.display = 'block';
+                    customCalculator.style.display = 'none';
+                } else {
+                    standardCalculator.style.display = 'none';
+                    customCalculator.style.display = 'block';
+                    updateCustomCalculator();
+                }
+            });
+        });
+        
+        // Open custom calculator from products
+        openCustomCalculatorBtn.addEventListener('click', () => {
+            calculatorTabs[0].classList.remove('active');
+            calculatorTabs[1].classList.add('active');
+            standardCalculator.style.display = 'none';
+            customCalculator.style.display = 'block';
+            
+            // Scroll to calculator
+            document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Calculate product buttons
+        document.querySelectorAll('.calculate-product').forEach(button => {
+            button.addEventListener('click', () => {
+                const productId = button.getAttribute('data-id');
+                const priceM2 = button.getAttribute('data-price-m2');
+                
+                // Set appropriate material in calculator
+                if (productId === '10957') {
+                    document.getElementById('materialSelect').value = '10957';
+                    document.getElementById('pricePerM2').value = '416 ₽';
+                } else if (productId === '10911') {
+                    document.getElementById('materialSelect').value = '10911';
+                    document.getElementById('pricePerM2').value = '464 ₽';
+                }
+                
+                // Trigger calculation
+                updateStandardCalculator();
+                
+                // Scroll to calculator
+                document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+        
+        // Update standard calculator when inputs change
+        const standardInputs = ['materialSelect', 'thickness', 'quantity', 'area'];
+        standardInputs.forEach(inputId => {
+            document.getElementById(inputId).addEventListener('input', updateStandardCalculator);
+            document.getElementById(inputId).addEventListener('change', updateStandardCalculator);
+        });
+        
+        // Update custom calculator when inputs change
+        const customInputs = ['customMaterialName', 'customMaterialColor', 'customPrice', 'customThickness', 'customQuantity', 'customArea'];
+        customInputs.forEach(inputId => {
+            document.getElementById(inputId).addEventListener('input', updateCustomCalculator);
+        });
+        
+        // Update price per m2 when material changes
+        document.getElementById('materialSelect').addEventListener('change', function() {
+            const selectedOption = this.options[this.selectedIndex];
+            const priceM2 = selectedOption.getAttribute('data-price-m2');
+            document.getElementById('pricePerM2').value = priceM2 + ' ₽';
+            updateStandardCalculator();
+        });
+        
+        // Furniture tabs
+        furnitureTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const furnitureType = tab.getAttribute('data-furniture');
+                
+                // Убираем активный класс у всех вкладок
+                furnitureTabs.forEach(t => t.classList.remove('active'));
+                // Добавляем активный класс текущей вкладке
+                tab.classList.add('active');
+                
+                // Скрываем все конфигураторы
+                furnitureConfigs.forEach(config => {
+                    config.classList.remove('active');
+                    config.style.display = 'none';
+                });
+                
+                // Показываем выбранный конфигуратор
+                const activeConfig = document.getElementById(furnitureType + '-config');
+                if (activeConfig) {
+                    activeConfig.classList.add('active');
+                    activeConfig.style.display = 'block';
+                }
+                
+                // Пересчитываем стоимость для активного конфигуратора
+                calculateFurniturePrice(furnitureType);
+            });
+        });
+        
+        // Обработчики изменения параметров мебели
+        document.querySelectorAll('#wardrobe-config .config-select').forEach(select => {
+            select.addEventListener('change', () => {
+                if (select.id === 'wardrobe-size' && select.value === 'custom') {
+                    document.getElementById('wardrobe-custom-size').style.display = 'block';
+                } else if (select.id === 'wardrobe-size') {
+                    document.getElementById('wardrobe-custom-size').style.display = 'none';
+                }
+                calculateWardrobePrice();
+            });
+        });
+        
+        document.querySelectorAll('#table-config .config-select').forEach(select => {
+            select.addEventListener('change', () => {
+                if (select.id === 'table-size' && select.value === 'custom') {
+                    document.getElementById('table-custom-size').style.display = 'block';
+                } else if (select.id === 'table-size') {
+                    document.getElementById('table-custom-size').style.display = 'none';
+                }
+                calculateTablePrice();
+            });
+        });
+        
+        document.querySelectorAll('#chest-config .config-select').forEach(select => {
+            select.addEventListener('change', () => {
+                if (select.id === 'chest-size' && select.value === 'custom') {
+                    document.getElementById('chest-custom-size').style.display = 'block';
+                } else if (select.id === 'chest-size') {
+                    document.getElementById('chest-custom-size').style.display = 'none';
+                }
+                calculateChestPrice();
+            });
+        });
+        
+        // Обработчики кастомных размеров
+        document.querySelectorAll('.custom-size-container input').forEach(input => {
+            input.addEventListener('input', function() {
+                const container = this.closest('.custom-size-container');
+                if (container.id === 'wardrobe-custom-size') {
+                    calculateWardrobePrice();
+                } else if (container.id === 'table-custom-size') {
+                    calculateTablePrice();
+                } else if (container.id === 'chest-custom-size') {
+                    calculateChestPrice();
+                }
+            });
+        });
+        
+        // Обработчики для выбора цвета ножек стола
+        document.querySelectorAll('#table-legs-colors .color-option').forEach(colorOption => {
+            colorOption.addEventListener('click', function() {
+                // Убираем выделение со всех цветов
+                document.querySelectorAll('#table-legs-colors .color-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                
+                // Добавляем выделение выбранному цвету
+                this.classList.add('selected');
+                
+                // Сохраняем выбранный цвет
+                const selectedColor = this.getAttribute('data-color');
+                document.getElementById('table-legs-color').value = selectedColor;
+                
+                // Пересчитываем стоимость
+                calculateTablePrice();
+            });
+        });
+        
+        // Обработчики для выбора цвета тумбы
+        document.querySelectorAll('#chest-colors-palette .color-option').forEach(colorOption => {
+            colorOption.addEventListener('click', function() {
+                // Убираем выделение со всех цветов
+                document.querySelectorAll('#chest-colors-palette .color-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                
+                // Добавляем выделение выбранному цвету
+                this.classList.add('selected');
+                
+                // Сохраняем выбранный цвет
+                const selectedColor = this.getAttribute('data-color');
+                document.getElementById('chest-color').value = selectedColor;
+                
+                // Очищаем поле для своего цвета
+                document.getElementById('chest-custom-color').value = '';
+                
+                // Пересчитываем стоимость
+                calculateChestPrice();
+            });
+        });
+        
+        // Обработчик для своего цвета тумбы
+        document.getElementById('chest-custom-color').addEventListener('input', function() {
+            if (this.value.trim() !== '') {
+                // Убираем выделение со всех цветов в палитре
+                document.querySelectorAll('#chest-colors-palette .color-option').forEach(option => {
+                    option.classList.remove('selected');
+                });
+                
+                // Устанавливаем свой цвет
+                document.getElementById('chest-color').value = this.value.trim();
+                
+                // Пересчитываем стоимость
+                calculateChestPrice();
+            }
+        });
+        
+        // Кнопки добавления мебели в корзину
+        document.getElementById('add-wardrobe-to-cart').addEventListener('click', () => {
+            const item = calculateWardrobePrice();
+            addFurnitureToCart(item);
+        });
+        
+        document.getElementById('add-table-to-cart').addEventListener('click', () => {
+            const item = calculateTablePrice();
+            addFurnitureToCart(item);
+        });
+        
+        document.getElementById('add-chest-to-cart').addEventListener('click', () => {
+            const item = calculateChestPrice();
+            addFurnitureToCart(item);
+        });
+        
+        // Поиск материалов
+        searchMaterialBtn.addEventListener('click', searchMaterials);
+        materialSearchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchMaterials();
+            }
+        });
+        
+        // Cart functions
+        function addToCart(id, name, price, quantity) {
+            // Check if item already exists in cart
+            const existingItemIndex = cart.findIndex(item => item.id === id);
+            
+            if (existingItemIndex !== -1) {
+                // Update quantity
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                // Add new item
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    quantity: quantity
+                });
+            }
+            
+            // Update cart total
+            updateCartTotal();
+            updateCartDisplay();
+        }
+
+        // ---------- Профиль и аккаунты ----------
+
+        function loadUsersFromStorage() {
+            try {
+                const savedUsers = localStorage.getItem('remiUsers');
+                const savedCurrentId = localStorage.getItem('remiCurrentUserId');
+                users = savedUsers ? JSON.parse(savedUsers) : [];
+                currentUserId = savedCurrentId || null;
+            } catch (e) {
+                users = [];
+                currentUserId = null;
+            }
+        }
+
+        function saveUsersToStorage() {
+            localStorage.setItem('remiUsers', JSON.stringify(users));
+            if (currentUserId) {
+                localStorage.setItem('remiCurrentUserId', currentUserId);
+            } else {
+                localStorage.removeItem('remiCurrentUserId');
+            }
+        }
+
+        function getCurrentUser() {
+            if (!currentUserId) return null;
+            return users.find(u => u.id === currentUserId) || null;
+        }
+
+        function validateEmail(value) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(String(value).toLowerCase());
+        }
+
+        function validatePhone(value) {
+            const cleaned = value.replace(/\s|\(|\)|-/g, '');
+            const re = /^(\+7|8)\d{10}$/;
+            return re.test(cleaned);
+        }
+
+        function updateProfileUI() {
+            const user = getCurrentUser();
+
+            if (!user) {
+                profileStatus.textContent = 'Вы не авторизованы. Войдите или зарегистрируйтесь, чтобы сохранить данные.';
+                profileStatus.classList.add('form-hint');
+                balanceValueElement.textContent = '0 ₽';
+                cardsList.innerHTML = '<div class="form-hint">У вас пока нет сохранённых карт.</div>';
+                offersList.innerHTML = '<div class="offer-item"><div class="offer-item-title">Акции доступны после авторизации</div><div class="offer-meta">Войдите в аккаунт или зарегистрируйтесь.</div></div>';
+                profileNameInput.value = '';
+                profileEmailInput.value = '';
+                profilePhoneInput.value = '';
+                profileAddressInput.value = '';
+                return;
+            }
+
+            profileStatus.textContent = `Вы вошли как ${user.name || user.email || user.phone}.`;
+            balanceValueElement.textContent = (user.balance || 0).toLocaleString('ru-RU') + ' ₽';
+
+            profileNameInput.value = user.name || '';
+            profileEmailInput.value = user.email || '';
+            profilePhoneInput.value = user.phone || '';
+            profileAddressInput.value = user.address || '';
+
+            // Saved cards
+            if (user.cards && user.cards.length) {
+                cardsList.innerHTML = '';
+                user.cards.forEach(card => {
+                    const div = document.createElement('div');
+                    div.className = 'card-item';
+                    div.innerHTML = `
+                        <div>
+                            <div>${card.mask}</div>
+                            <div class="form-hint">${card.holder}</div>
+                        </div>
+                        <div class="form-hint">${card.brand || 'Карта'}</div>
+                    `;
+                    cardsList.appendChild(div);
+                });
+            } else {
+                cardsList.innerHTML = '<div class="form-hint">У вас пока нет сохранённых карт.</div>';
+            }
+
+            updateOffersList();
+        }
+
+        function updateOffersList() {
+            const user = getCurrentUser();
+            const total = cartTotal || 0;
+            const balance = user ? (user.balance || 0) : 0;
+
+            const offers = [
+                {
+                    id: 'small-discount',
+                    title: 'Скидка 5% при заказе от 10 000 ₽',
+                    condition: total >= 10000,
+                    description: 'Скидка применяется к сумме корзины при оформлении заказа.'
+                },
+                {
+                    id: 'big-discount',
+                    title: 'Скидка 10% при заказе от 30 000 ₽',
+                    condition: total >= 30000,
+                    description: 'Идеально для комплексных заказов мебели и материалов.'
+                },
+                {
+                    id: 'free-delivery',
+                    title: 'Бесплатная доставка по СПб от 20 000 ₽',
+                    condition: total >= 20000,
+                    description: 'Действует при выборе доставки курьером по городу.'
+                },
+                {
+                    id: 'balance-bonus',
+                    title: 'Бонус 3% при пополнении баланса от 5 000 ₽',
+                    condition: balance >= 5000,
+                    description: 'Бонус начисляется на внутренний баланс и может быть использован для оплаты.'
+                }
+            ];
+
+            offersList.innerHTML = '';
+            offers.forEach(offer => {
+                const div = document.createElement('div');
+                div.className = 'offer-item';
+                div.innerHTML = `
+                    <div class="offer-item-title">${offer.title}</div>
+                    <div>${offer.description}</div>
+                    <div class="offer-meta">
+                        Статус: <span class="${offer.condition ? 'offer-available' : ''}">
+                            ${offer.condition ? 'Доступна' : 'Пока недоступна'}
+                        </span>
+                    </div>
+                `;
+                offersList.appendChild(div);
+            });
+        }
+
+        // Переключение вкладок профиля
+        profileNavButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                profileNavButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const target = btn.getAttribute('data-section');
+                profileSections.forEach(section => {
+                    if (section.id === target) {
+                        section.classList.add('active');
+                    } else {
+                        section.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // Переключение Вход / Регистрация
+        toggleLoginBtn.addEventListener('click', () => {
+            toggleLoginBtn.classList.add('active');
+            toggleRegisterBtn.classList.remove('active');
+            loginForm.style.display = 'block';
+            registerForm.style.display = 'none';
+        });
+
+        toggleRegisterBtn.addEventListener('click', () => {
+            toggleRegisterBtn.classList.add('active');
+            toggleLoginBtn.classList.remove('active');
+            loginForm.style.display = 'none';
+            registerForm.style.display = 'block';
+        });
+
+        // Регистрация
+        registerForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            regEmailError.textContent = '';
+            regPhoneError.textContent = '';
+
+            const name = document.getElementById('regName').value.trim();
+            const email = regEmailInput.value.trim();
+            const phone = regPhoneInput.value.trim();
+            const password = document.getElementById('regPassword').value;
+            const passwordConfirm = document.getElementById('regPasswordConfirm').value;
+
+            let valid = true;
+
+            if (!validateEmail(email)) {
+                regEmailError.textContent = 'Пожалуйста, введите корректный email.';
+                valid = false;
+            }
+
+            if (!validatePhone(phone)) {
+                regPhoneError.textContent = 'Введите телефон в формате +7XXXXXXXXXX или 8XXXXXXXXXX.';
+                valid = false;
+            }
+
+            if (password.length < 6) {
+                showNotification('Пароль должен быть не менее 6 символов.', 'error');
+                valid = false;
+            }
+
+            if (password !== passwordConfirm) {
+                showNotification('Пароли не совпадают.', 'error');
+                valid = false;
+            }
+
+            const exists = users.find(u => u.email === email || u.phone === phone);
+            if (exists) {
+                showNotification('Пользователь с таким email или телефоном уже существует.', 'error');
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            const newUser = {
+                id: 'u_' + Date.now(),
+                name,
+                email,
+                phone,
+                password,
+                address: '',
+                balance: 0,
+                cards: [],
+                favorites: []
+            };
+
+            users.push(newUser);
+            currentUserId = newUser.id;
+            saveUsersToStorage();
+            updateProfileUI();
+
+            showNotification('Аккаунт успешно создан. Вы вошли в систему.', 'success');
+            toggleLoginBtn.click();
+        });
+
+        // Вход
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const identifier = document.getElementById('loginIdentifier').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            const user = users.find(u =>
+                (u.email === identifier || u.phone === identifier) && u.password === password
+            );
+
+            if (!user) {
+                showNotification('Неверный логин или пароль.', 'error');
+                return;
+            }
+
+            currentUserId = user.id;
+            saveUsersToStorage();
+            updateProfileUI();
+            showNotification('Вы успешно вошли в аккаунт.', 'success');
+        });
+
+        // Сохранение профиля
+        profileDataForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            profileEmailError.textContent = '';
+            profilePhoneError.textContent = '';
+
+            const user = getCurrentUser();
+            if (!user) {
+                showNotification('Сначала войдите в аккаунт или зарегистрируйтесь.', 'error');
+                return;
+            }
+
+            const name = profileNameInput.value.trim();
+            const email = profileEmailInput.value.trim();
+            const phone = profilePhoneInput.value.trim();
+            const address = profileAddressInput.value.trim();
+
+            let valid = true;
+
+            if (email && !validateEmail(email)) {
+                profileEmailError.textContent = 'Некорректный email.';
+                valid = false;
+            }
+
+            if (phone && !validatePhone(phone)) {
+                profilePhoneError.textContent = 'Некорректный телефон.';
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            user.name = name;
+            user.email = email;
+            user.phone = phone;
+            user.address = address;
+
+            saveUsersToStorage();
+            updateProfileUI();
+            showNotification('Профиль успешно сохранён.', 'success');
+        });
+
+        // Пополнение баланса
+        topupToggleBtn.addEventListener('click', () => {
+            if (topupFormContainer.style.display === 'none' || topupFormContainer.style.display === '') {
+                topupFormContainer.style.display = 'block';
+            } else {
+                topupFormContainer.style.display = 'none';
+            }
+        });
+
+        topupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const user = getCurrentUser();
+            if (!user) {
+                showNotification('Сначала войдите в аккаунт или зарегистрируйтесь.', 'error');
+                return;
+            }
+
+            const amount = parseFloat(topupAmountInput.value);
+            const method = topupMethodSelect.value;
+
+            if (isNaN(amount) || amount < 100) {
+                showNotification('Минимальная сумма пополнения — 100 ₽.', 'error');
+                return;
+            }
+
+            user.balance = (user.balance || 0) + amount;
+            saveUsersToStorage();
+            updateProfileUI();
+
+            showNotification(`Баланс пополнен на ${amount.toLocaleString('ru-RU')} ₽ (${method === 'card' ? 'карта' : method === 'sbp' ? 'СБП' : 'наличные'}).`, 'success');
+            topupForm.reset();
+            topupFormContainer.style.display = 'none';
+        });
+
+        // Валидация и сохранение карт
+        cardForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            cardNumberError.textContent = '';
+            cardExpiryError.textContent = '';
+            cardCvvError.textContent = '';
+
+            const user = getCurrentUser();
+            if (!user) {
+                showNotification('Сначала войдите в аккаунт или зарегистрируйтесь.', 'error');
+                return;
+            }
+
+            const holder = cardHolderInput.value.trim();
+            const rawNumber = cardNumberInput.value.replace(/\s/g, '');
+            const expiry = cardExpiryInput.value.trim();
+            const cvv = cardCvvInput.value.trim();
+
+            let valid = true;
+
+            if (!/^\d{16}$/.test(rawNumber)) {
+                cardNumberError.textContent = 'Номер карты должен содержать 16 цифр.';
+                valid = false;
+            }
+
+            if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+                cardExpiryError.textContent = 'Формат срока действия MM/YY.';
+                valid = false;
+            } else {
+                const [mmStr, yyStr] = expiry.split('/');
+                const mm = parseInt(mmStr, 10);
+                const yy = parseInt(yyStr, 10);
+                if (mm < 1 || mm > 12) {
+                    cardExpiryError.textContent = 'Некорректный месяц.';
+                    valid = false;
+                }
+            }
+
+            if (!/^\d{3}$/.test(cvv)) {
+                cardCvvError.textContent = 'CVV должен содержать 3 цифры.';
+                valid = false;
+            }
+
+            if (!valid) return;
+
+            const mask = '**** **** **** ' + rawNumber.slice(-4);
+            const brand = rawNumber.startsWith('4') ? 'VISA' :
+                          rawNumber.startsWith('5') ? 'Mastercard' :
+                          'Карта';
+
+            if (!user.cards) user.cards = [];
+            user.cards.push({
+                mask,
+                holder: holder || 'Без имени',
+                brand
+            });
+
+            saveUsersToStorage();
+            updateProfileUI();
+
+            showNotification('Карта успешно сохранена.', 'success');
+            cardForm.reset();
+        });
+        
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCartTotal();
+            updateCartDisplay();
+        }
+        
+        function updateCartTotal() {
+            cartTotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            cartTotalElement.textContent = cartTotal.toLocaleString('ru-RU');
+        }
+        
+        function updateCartDisplay() {
+            if (cart.length === 0) {
+                emptyCartMessage.style.display = 'block';
+                cartItemsContainer.innerHTML = '';
+                cartItemsContainer.appendChild(emptyCartMessage);
+                return;
+            }
+            
+            emptyCartMessage.style.display = 'none';
+            
+            let cartHTML = '';
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                
+                cartHTML += `
+                <div class="cart-item" data-id="${item.id}">
+                    <div class="cart-item-details">
+                        <h4>${item.name}</h4>
+                        <div class="product-price">${item.price.toLocaleString('ru-RU')} ₽ / шт</div>
+                        <div class="cart-item-quantity">
+                            <button class="quantity-btn decrease-quantity" data-id="${item.id}">-</button>
+                            <span>${item.quantity} шт</span>
+                            <button class="quantity-btn increase-quantity" data-id="${item.id}">+</button>
+                        </div>
+                    </div>
+                    <div style="text-align: right;">
+                        <div class="product-price">${itemTotal.toLocaleString('ru-RU')} ₽</div>
+                        <button class="remove-item" data-id="${item.id}">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                </div>
+                `;
+            });
+            
+            cartItemsContainer.innerHTML = cartHTML;
+            
+            // Add event listeners to new buttons
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', () => {
+                    const itemId = button.getAttribute('data-id');
+                    removeFromCart(itemId);
+                });
+            });
+            
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', () => {
+                    const itemId = button.getAttribute('data-id');
+                    const item = cart.find(item => item.id === itemId);
+                    
+                    if (item && item.quantity > 1) {
+                        item.quantity--;
+                        updateCartTotal();
+                        updateCartDisplay();
+                    } else if (item && item.quantity === 1) {
+                        removeFromCart(itemId);
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', () => {
+                    const itemId = button.getAttribute('data-id');
+                    const item = cart.find(item => item.id === itemId);
+                    
+                    if (item) {
+                        item.quantity++;
+                        updateCartTotal();
+                        updateCartDisplay();
+                    }
+                });
+            });
+        }
+        
+        // Calculator functions
+        function updateStandardCalculator() {
+            const materialSelect = document.getElementById('materialSelect');
+            const thickness = parseInt(document.getElementById('thickness').value);
+            const quantity = parseInt(document.getElementById('quantity').value);
+            let area = parseFloat(document.getElementById('area').value);
+
+            if (isNaN(area) || area <= 0) {
+                area = 0;
+            }
+
+            if (area > 100) {
+                area = 100;
+                document.getElementById('area').value = 100;
+            }
+            const pricePerM2 = parseFloat(document.getElementById('pricePerM2').value) || 416;
+            
+            // Price per m2 based on material
+            let pricePerM2Value = 416; // Default
+            
+            switch(materialSelect.value) {
+                case '10957': pricePerM2Value = 416; break;
+                case '10911': pricePerM2Value = 464; break;
+                case 'karamel': pricePerM2Value = 480; break;
+                case 'yasen-koimbra': pricePerM2Value = 520; break;
+                case 'yasen-ankor': pricePerM2Value = 510; break;
+                case 'dub-sharmoni': pricePerM2Value = 540; break;
+                case 'super-white': pricePerM2Value = 490; break;
+            }
+            
+            // Update the price display
+            document.getElementById('pricePerM2').value = pricePerM2Value + ' ₽';
+            
+            // Adjust price based on thickness
+            let thicknessMultiplier = 1;
+            if (thickness === 18) thicknessMultiplier = 1.15;
+            if (thickness === 22) thicknessMultiplier = 1.35;
+            if (thickness === 25) thicknessMultiplier = 1.5;
+            
+            const adjustedPricePerM2 = pricePerM2Value * thicknessMultiplier;
+            const totalArea = quantity * area;
+            const volume = totalArea * (thickness / 1000);
+            const weight = volume * 650; // Density 650 kg/m3
+            const totalCost = Math.round(totalArea * adjustedPricePerM2);
+            
+            // Update results
+            document.getElementById('resultQuantity').textContent = `${quantity} шт`;
+            document.getElementById('resultArea').textContent = `${totalArea.toFixed(2)} м²`;
+            document.getElementById('resultVolume').textContent = `${volume.toFixed(4)} м³`;
+            document.getElementById('resultWeight').textContent = `${weight.toFixed(2)} кг`;
+            document.getElementById('resultCost').textContent = `${totalCost.toLocaleString('ru-RU')} ₽`;
+        }
+        
+        function updateCustomCalculator() {
+            const materialName = document.getElementById('customMaterialName').value || 'Произвольный материал';
+            const materialColor = document.getElementById('customMaterialColor').value;
+            const pricePerM2 = parseFloat(document.getElementById('customPrice').value);
+            const thickness = parseInt(document.getElementById('customThickness').value);
+            const quantity = parseInt(document.getElementById('customQuantity').value);
+            let area = parseFloat(document.getElementById('customArea').value);
+
+            if (isNaN(area) || area <= 0) {
+                area = 0;
+            }
+
+            if (area > 100) {
+                area = 100;
+                document.getElementById('customArea').value = 100;
+            }
+            
+            // Adjust price based on thickness
+            let thicknessMultiplier = 1;
+            if (thickness === 18) thicknessMultiplier = 1.15;
+            if (thickness === 22) thicknessMultiplier = 1.35;
+            if (thickness === 25) thicknessMultiplier = 1.5;
+            if (thickness > 25) thicknessMultiplier = 1.5 + (thickness - 25) * 0.05;
+            
+            const adjustedPricePerM2 = pricePerM2 * thicknessMultiplier;
+            const totalArea = quantity * area;
+            const volume = totalArea * (thickness / 1000);
+            const weight = volume * 650; // Density 650 kg/m3
+            const totalCost = Math.round(totalArea * adjustedPricePerM2);
+            
+            // Update results
+            const materialDisplay = materialColor ? `${materialName} (${materialColor})` : materialName;
+            document.getElementById('customResultMaterial').textContent = materialDisplay;
+            document.getElementById('customResultQuantity').textContent = `${quantity} шт`;
+            document.getElementById('customResultArea').textContent = `${totalArea.toFixed(2)} м²`;
+            document.getElementById('customResultVolume').textContent = `${volume.toFixed(4)} м³`;
+            document.getElementById('customResultWeight').textContent = `${weight.toFixed(2)} кг`;
+            document.getElementById('customResultCost').textContent = `${totalCost.toLocaleString('ru-RU')} ₽`;
+        }
+        
+        // Furniture calculation functions
+        function calculateWardrobePrice() {
+            const materialSelect = document.getElementById('wardrobe-material');
+            const type = document.getElementById('wardrobe-type').value;
+            const levels = parseInt(document.getElementById('wardrobe-levels').value);
+            const doors = parseInt(document.getElementById('wardrobe-doors').value);
+            const sizeSelect = document.getElementById('wardrobe-size');
+            
+            // Получаем размеры
+            let width, depth, height;
+            let sizeDisplay;
+            
+            if (sizeSelect.value === 'custom') {
+                // Используем кастомные размеры
+                width = parseInt(document.getElementById('wardrobe-custom-width').value);
+                depth = parseInt(document.getElementById('wardrobe-custom-depth').value);
+                height = parseInt(document.getElementById('wardrobe-custom-height').value);
+                sizeDisplay = `${width}x${depth}x${height} мм`;
+            } else {
+                // Используем стандартные размеры
+                const [w, d, h] = sizeSelect.value.split('x').map(Number);
+                width = w;
+                depth = d;
+                height = h;
+                sizeDisplay = sizeSelect.value + ' мм';
+            }
+            
+            // Базовая цена материала (цена ЛДСП за лист)
+            let basePrice = 2095; // Дуб Паллада по умолчанию
+            
+            if (materialSelect.value === '10911') basePrice = 2333;
+            if (materialSelect.value === 'karamel') basePrice = 2414;
+            if (materialSelect.value === 'yasen') basePrice = 2615;
+            
+            // Рассчитываем площадь шкафа
+            const area = (width * height * 2 + depth * height * 2 + width * depth) / 1000000; // в м²
+            
+            // Базовая формула: цена ЛДСП * 2.3 + 30%
+            let complexityFactor = 2.3;
+            
+            // Корректировка коэффициента в зависимости от типа
+            if (type === 'open') complexityFactor = 1.8;
+            if (type === 'combined_open') complexityFactor = 2.5;
+            if (type === 'combined_glass') complexityFactor = 3.2;
+            
+            // Корректировка за уровни
+            const levelMultiplier = 1 + ((levels - 3) * 0.15); // ±15% за каждый уровень от 3
+            
+            // Корректировка за двери
+            const doorMultiplier = 1 + ((doors - 2) * 0.25); // ±25% за каждую дверь от 2
+            
+            // Коэффициент размера (относительно стандартного 2000x600x2200)
+            const sizeMultiplier = (width * depth * height) / (2000 * 600 * 2200);
+            
+            const baseCost = basePrice * complexityFactor * levelMultiplier * doorMultiplier * sizeMultiplier;
+            const assemblyCost = baseCost * 0.3; // 30% за сборку
+            const hardwareCost = 2500 * doors; // Фурнитура зависит от количества дверей
+            
+            const total = Math.round(baseCost + assemblyCost + hardwareCost);
+            
+            // Обновляем отображение
+            document.getElementById('wardrobe-base-cost').textContent = Math.round(baseCost).toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('wardrobe-factor').textContent = complexityFactor.toFixed(1) + 'x';
+            document.getElementById('wardrobe-assembly').textContent = Math.round(assemblyCost).toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('wardrobe-hardware').textContent = hardwareCost.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('wardrobe-total').textContent = total.toLocaleString('ru-RU') + ' ₽';
+            
+            // Название материала для отображения
+            let materialName = 'ЛДСП Дуб Паллада';
+            if (materialSelect.value === '10911') materialName = 'ЛДСП Бодега Белая';
+            if (materialSelect.value === 'karamel') materialName = 'ЛДСП Карамель';
+            if (materialSelect.value === 'yasen') materialName = 'ЛДСП Ясень Коимбра';
+            
+            return {
+                type: 'wardrobe',
+                name: 'Шкаф ' + sizeDisplay,
+                price: total,
+                details: {
+                    material: materialName,
+                    type: getWardrobeTypeName(type),
+                    levels: levels,
+                    doors: doors,
+                    size: sizeDisplay,
+                    width: width + ' мм',
+                    depth: depth + ' мм',
+                    height: height + ' мм'
+                }
+            };
+        }
+        
+        function calculateTablePrice() {
+            const materialSelect = document.getElementById('table-material');
+            const sizeSelect = document.getElementById('table-size');
+            const type = document.getElementById('table-type').value;
+            const drawers = parseInt(document.getElementById('table-drawers').value);
+            const legsColor = document.getElementById('table-legs-color').value;
+            
+            // Получаем размеры
+            let width, depth, height;
+            let sizeDisplay;
+            
+            if (sizeSelect.value === 'custom') {
+                // Используем кастомные размеры
+                width = parseInt(document.getElementById('table-custom-width').value);
+                depth = parseInt(document.getElementById('table-custom-depth').value);
+                height = parseInt(document.getElementById('table-custom-height').value);
+                sizeDisplay = `${width}x${depth}x${height} мм`;
+            } else {
+                // Используем стандартные размеры
+                const [w, d, h] = sizeSelect.value.split('x').map(Number);
+                width = w;
+                depth = d;
+                height = h;
+                sizeDisplay = sizeSelect.value + ' мм';
+            }
+            
+            // Базовая цена материала
+            let basePrice = 2095;
+            if (materialSelect.value === '10911') basePrice = 2333;
+            if (materialSelect.value === 'karamel') basePrice = 2414;
+            if (materialSelect.value === 'yasen') basePrice = 2615;
+            
+            // Рассчитываем площадь столешницы
+            const area = (width * depth) / 1000000; // площадь в м²
+            
+            // Стоимость столешницы (относительно стандартного листа 5.03 м²)
+            const topCost = basePrice * (area / 5.03);
+            
+            // Стоимость ножек
+            let legsCost = 2400;
+            if (legsColor === 'chrome') legsCost = 2800;
+            if (legsColor === 'brown') legsCost = 2600;
+            if (legsColor === 'gray') legsCost = 2500;
+            if (legsColor === 'silver') legsCost = 2700;
+            if (legsColor === 'gold') legsCost = 3200;
+            if (legsColor === 'walnut') legsCost = 2900;
+            
+            // Стоимость ящиков
+            const drawerCost = drawers * 800;
+            
+            // Сборка (зависит от сложности)
+            let assemblyCost = 1500;
+            if (drawers > 2) assemblyCost = 1800;
+            if (type === 'office') assemblyCost = 2000;
+            
+            const total = Math.round(topCost + legsCost + drawerCost + assemblyCost);
+            
+            // Обновляем отображение
+            document.getElementById('table-top-cost').textContent = Math.round(topCost).toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('table-legs-cost').textContent = legsCost.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('table-drawers-cost').textContent = drawerCost.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('table-total').textContent = total.toLocaleString('ru-RU') + ' ₽';
+            
+            // Название материала
+            let materialName = 'ЛДСП Дуб Паллада';
+            if (materialSelect.value === '10911') materialName = 'ЛДСП Бодега Белая';
+            if (materialSelect.value === 'karamel') materialName = 'ЛДСП Карамель';
+            if (materialSelect.value === 'yasen') materialName = 'ЛДСП Ясень Коимбра';
+            
+            return {
+                type: 'table',
+                name: 'Стол ' + sizeDisplay,
+                price: total,
+                details: {
+                    material: materialName,
+                    type: getTableTypeName(type),
+                    drawers: drawers,
+                    legsColor: getLegsColorName(legsColor),
+                    size: sizeDisplay,
+                    width: width + ' мм',
+                    depth: depth + ' мм',
+                    height: height + ' мм'
+                }
+            };
+        }
+        
+        function calculateChestPrice() {
+            const materialSelect = document.getElementById('chest-material');
+            const type = document.getElementById('chest-type').value;
+            const config = document.getElementById('chest-configuration').value;
+            let color = document.getElementById('chest-color').value;
+            const sizeSelect = document.getElementById('chest-size');
+            const customColorInput = document.getElementById('chest-custom-color').value;
+            
+            // Если введен свой цвет, используем его
+            if (customColorInput.trim() !== '') {
+                color = customColorInput.trim();
+            }
+            
+            // Получаем размеры
+            let width, depth, height;
+            let sizeDisplay;
+            
+            if (sizeSelect.value === 'custom') {
+                // Используем кастомные размеры
+                width = parseInt(document.getElementById('chest-custom-width').value);
+                depth = parseInt(document.getElementById('chest-custom-depth').value);
+                height = parseInt(document.getElementById('chest-custom-height').value);
+                sizeDisplay = `${width}x${depth}x${height} мм`;
+            } else {
+                // Используем стандартные размеры
+                const [w, d, h] = sizeSelect.value.split('x').map(Number);
+                width = w;
+                depth = d;
+                height = h;
+                sizeDisplay = sizeSelect.value + ' мм';
+            }
+            
+            // Базовая цена материала
+            let basePrice = 2095;
+            if (materialSelect.value === '10911') basePrice = 2333;
+            if (materialSelect.value === 'karamel') basePrice = 2414;
+            
+            // Рассчитываем площадь тумбы
+            const area = (width * height * 2 + depth * height * 2 + width * depth) / 1000000; // в м²
+            
+            // Базовая стоимость материала (относительно площади)
+            const materialCost = basePrice * (area / 5.03) * 0.8; // 80% от стоимости листа
+            
+            // Фурнитура
+            let hardwareCost = 1800;
+            
+            // Колесики для мобильной тумбы
+            let wheelsCost = 0;
+            if (type === 'mobile') {
+                wheelsCost = 1200;
+                hardwareCost += 400; // дополнительные крепления
+            }
+            
+            // Корректировка за конфигурацию
+            if (config === '2drawers_1door') hardwareCost += 300;
+            if (config === '1drawer_2doors') hardwareCost += 600;
+            
+            // Сборка
+            const assemblyCost = 1200;
+            
+            // Наценка за цвет (если эксклюзивный)
+            let colorMultiplier = 1;
+            if (color === 'glossy_white' || color === 'glossy_black' || color === 'metallic') {
+                colorMultiplier = 1.2;
+            } else if (color === 'red' || color === 'blue' || color === 'green') {
+                colorMultiplier = 1.1;
+            }
+            
+            const total = Math.round((materialCost + hardwareCost + wheelsCost + assemblyCost) * colorMultiplier);
+            
+            // Обновляем отображение
+            document.getElementById('chest-material-cost').textContent = Math.round(materialCost).toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('chest-hardware').textContent = hardwareCost.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('chest-wheels').textContent = wheelsCost.toLocaleString('ru-RU') + ' ₽';
+            document.getElementById('chest-total').textContent = total.toLocaleString('ru-RU') + ' ₽';
+            
+            // Название материала
+            let materialName = 'ЛДСП Дуб Паллада';
+            if (materialSelect.value === '10911') materialName = 'ЛДСП Бодега Белая';
+            if (materialSelect.value === 'karamel') materialName = 'ЛДСП Карамель';
+            
+            return {
+                type: 'chest',
+                name: 'Тумба ' + sizeDisplay,
+                price: total,
+                details: {
+                    material: materialName,
+                    type: type === 'mobile' ? 'Мобильная' : 'Приставная',
+                    configuration: getChestConfigName(config),
+                    color: color,
+                    size: sizeDisplay,
+                    width: width + ' мм',
+                    depth: depth + ' мм',
+                    height: height + ' мм'
+                }
+            };
+        }
+        
+        function calculateFurniturePrice(furnitureType) {
+            switch(furnitureType) {
+                case 'wardrobe':
+                    return calculateWardrobePrice();
+                case 'table':
+                    return calculateTablePrice();
+                case 'chest':
+                    return calculateChestPrice();
+                default:
+                    return null;
+            }
+        }
+        
+        // Функция добавления мебели в корзину
+        function addFurnitureToCart(item) {
+            if (!item) return;
+            
+            // Создаем описание товара
+            let description = `${item.name}\n`;
+            
+            // Добавляем детали в описание
+            Object.entries(item.details).forEach(([key, value]) => {
+                description += `${key}: ${value}\n`;
+            });
+            
+            // Добавляем в корзину
+            addToCart('furniture_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9), item.name, item.price, 1);
+            
+            // Показываем уведомление
+            showNotification(`"${item.name}" добавлен в корзину`);
+        }
+        
+        // Вспомогательные функции для названий
+        function getWardrobeTypeName(type) {
+            const types = {
+                'closed': 'Закрытый',
+                'open': 'Открытый',
+                'combined_open': 'Комбинированный с открытыми полками',
+                'combined_glass': 'Комбинированный (стекло + двери)'
+            };
+            return types[type] || type;
+        }
+        
+        function getTableTypeName(type) {
+            const types = {
+                'writing': 'Письменный',
+                'computer': 'Компьютерный',
+                'dining': 'Обеденный',
+                'office': 'Офисный'
+            };
+            return types[type] || type;
+        }
+        
+        function getLegsColorName(color) {
+            const colors = {
+                'black': 'Черный',
+                'white': 'Белый',
+                'chrome': 'Хром',
+                'brown': 'Коричневый',
+                'gray': 'Серый',
+                'silver': 'Серебряный',
+                'gold': 'Золотой',
+                'walnut': 'Орех'
+            };
+            return colors[color] || color;
+        }
+        
+        function getChestConfigName(config) {
+            const configs = {
+                '3drawers': '3 ящика',
+                '4drawers': '4 ящика',
+                '2drawers_1door': '2 ящика + 1 дверца',
+                '1drawer_2doors': '1 ящик + 2 дверцы'
+            };
+            return configs[config] || config;
+        }
+        
+        // Функция поиска материалов
+        function searchMaterials() {
+            const query = materialSearchInput.value.trim().toLowerCase();
+            
+            if (!query) {
+                searchResults.innerHTML = '<p style="color: #666; text-align: center;">Введите название материала для поиска</p>';
+                return;
+            }
+            
+            // База данных материалов (можно расширить)
+            const materialsDatabase = [
+                { name: 'Дуб Паллада', code: '10957', priceM2: 416, category: 'ЛДСП' },
+                { name: 'Бодега Белая', code: '10911', priceM2: 464, category: 'ЛДСП' },
+                { name: 'Карамель', code: 'KARAMEL', priceM2: 480, category: 'ЛДСП' },
+                { name: 'Ясень Коимбра', code: 'YASEN_KOIMBRA', priceM2: 520, category: 'ЛДСП' },
+                { name: 'Ясень Анкор', code: 'YASEN_ANKOR', priceM2: 510, category: 'ЛДСП' },
+                { name: 'Дуб Шамони', code: 'DUB_SHARMONI', priceM2: 540, category: 'ЛДСП' },
+                { name: 'Супер белый', code: 'SUPER_WHITE', priceM2: 490, category: 'ЛДСП' },
+                { name: 'Дуб шампань', code: 'CUSTOM', priceM2: 500, category: 'Эксклюзив' },
+                { name: 'Белый глянец', code: 'CUSTOM', priceM2: 550, category: 'Глянец' },
+                { name: 'Венге', code: 'CUSTOM', priceM2: 520, category: 'Премиум' },
+                { name: 'Орех', code: 'CUSTOM', priceM2: 530, category: 'Премиум' },
+                { name: 'Ясень', code: 'CUSTOM', priceM2: 510, category: 'ЛДСП' },
+                { name: 'Клен', code: 'CUSTOM', priceM2: 490, category: 'ЛДСП' },
+                { name: 'Вишня', code: 'CUSTOM', priceM2: 540, category: 'Премиум' },
+                { name: 'Серый бетон', code: 'CUSTOM', priceM2: 480, category: 'Современный' }
+            ];
+            
+            // Поиск по названию
+            const results = materialsDatabase.filter(material => 
+                material.name.toLowerCase().includes(query) || 
+                material.category.toLowerCase().includes(query)
+            );
+            
+            if (results.length === 0) {
+                searchResults.innerHTML = `
+                    <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; text-align: center;">
+                        <p>Материал "${query}" не найден в базе данных</p>
+                        <p>Вы можете использовать калькулятор произвольных материалов для расчета стоимости</p>
+                        <button class="btn btn-small" id="useCustomCalc" style="margin-top: 10px;">Перейти в калькулятор</button>
+                    </div>
+                `;
+                
+                document.getElementById('useCustomCalc').addEventListener('click', () => {
+                    calculatorTabs[0].classList.remove('active');
+                    calculatorTabs[1].classList.add('active');
+                    standardCalculator.style.display = 'none';
+                    customCalculator.style.display = 'block';
+                    document.getElementById('customMaterialName').value = query;
+                    document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+                });
+            } else {
+                let resultsHTML = '<h4>Результаты поиска:</h4>';
+                
+                results.forEach(material => {
+                    resultsHTML += `
+                    <div style="background-color: white; padding: 15px; margin-bottom: 10px; border-radius: 5px; border-left: 4px solid var(--primary-red);">
+                        <h5 style="margin-bottom: 5px;">${material.name}</h5>
+                        <p style="margin-bottom: 5px; color: #666;">Категория: ${material.category}</p>
+                        <p style="margin-bottom: 10px; color: var(--primary-red); font-weight: bold;">Цена: ${material.priceM2} ₽/м²</p>
+                        <button class="btn btn-small use-material" data-name="${material.name}" data-price="${material.priceM2}" style="padding: 5px 10px; font-size: 0.8rem;">Использовать в калькуляторе</button>
+                    </div>
+                    `;
+                });
+                
+                searchResults.innerHTML = resultsHTML;
+                
+                // Добавляем обработчики для кнопок использования материала
+                document.querySelectorAll('.use-material').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const materialName = button.getAttribute('data-name');
+                        const priceM2 = button.getAttribute('data-price');
+                        
+                        // Переключаемся на кастомный калькулятор
+                        calculatorTabs[0].classList.remove('active');
+                        calculatorTabs[1].classList.add('active');
+                        standardCalculator.style.display = 'none';
+                        customCalculator.style.display = 'block';
+                        
+                        // Заполняем поля
+                        document.getElementById('customMaterialName').value = materialName;
+                        document.getElementById('customPrice').value = priceM2;
+                        
+                        // Обновляем расчет
+                        updateCustomCalculator();
+                        
+                        // Прокручиваем к калькулятору
+                        document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+                        
+                        showNotification(`Материал "${materialName}" добавлен в калькулятор`);
+                    });
+                });
+            }
+        }
+        
+        // Notification function
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification show';
+
+            if (type === 'error') {
+                notification.classList.add('error');
+            } else if (type === 'info') {
+                notification.classList.add('info');
+            }
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                
+                if (href !== '#') {
+                    e.preventDefault();
+                    
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+
+        // Навигационные кнопки в шапке
+        if (promotionsBtn) {
+            promotionsBtn.addEventListener('click', () => {
+                const section = document.getElementById('promotions');
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    showNotification('Раздел с акциями находится в разработке.', 'info');
+                }
+            });
+        }
+
+        if (deliveryBtn) {
+            deliveryBtn.addEventListener('click', () => {
+                const section = document.getElementById('payment');
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    showNotification('Информация о доставке доступна в разделе «Оплата и получение».', 'info');
+                }
+            });
+        }
+
+        if (paymentBtn) {
+            paymentBtn.addEventListener('click', () => {
+                const section = document.getElementById('payment');
+                if (section) {
+                    section.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                    showNotification('Раздел оплаты скоро появится.', 'info');
+                }
+            });
+        }
+
+        if (favoritesBtn) {
+            favoritesBtn.addEventListener('click', () => {
+                document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+                showNotification('Избранные товары будут доступны в личном кабинете в одном из следующих обновлений.', 'info');
+            });
+        }
+        });
+        
+        // Products button scroll
+        document.getElementById('productsBtn').addEventListener('click', () => {
+            document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Furniture button scroll
+        document.getElementById('furnitureBtn').addEventListener('click', () => {
+            document.getElementById('furniture').scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        // Инициализация при загрузке
+        loadUsersFromStorage();
+        updateProfileUI();
+
+        updateStandardCalculator();
+        updateCustomCalculator();
+        calculateWardrobePrice();
+        calculateTablePrice();
+        calculateChestPrice();
+        
+        // Инициализация выбора цвета по умолчанию
+        document.querySelector('#table-legs-colors .color-option[data-color="white"]').classList.add('selected');
+        document.querySelector('#chest-colors-palette .color-option[data-color="white"]').classList.add('selected');
+        
+        // Защита полей цен - делаем их недоступными для редактирования
+        document.querySelectorAll('.price-field').forEach(field => {
+            field.addEventListener('keydown', (e) => {
+                e.preventDefault();
+            });
+            
+            field.addEventListener('input', (e) => {
+                e.preventDefault();
+            });
+        });
+        
+        // Инициализация фиксированных цен
+        function initializeFixedPrices() {
+            // Устанавливаем фиксированные цены за м²
+            const fixedPrices = {
+                '10957': 416,
+                '10911': 464,
+                'karamel': 480,
+                'yasen-koimbra': 520,
+                'yasen-ankor': 510,
+                'dub-sharmoni': 540,
+                'super-white': 490
+            };
+            
+            // Обновляем все элементы с ценами
+            document.querySelectorAll('[data-price-m2]').forEach(element => {
+                const materialId = element.getAttribute('data-price-m2');
+                if (fixedPrices[materialId]) {
+                    // Цена уже установлена в атрибуте
+                }
+            });
+        }
+        
+        initializeFixedPrices();
+    </script>
+</body>
+</html>
